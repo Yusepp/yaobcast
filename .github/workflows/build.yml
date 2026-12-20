@@ -1,0 +1,71 @@
+# Builds and tests every system. A tag such as v1.2.3 also publishes a release.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --target linux --output yaobcast . # runs the self-test too
+      - run: tar czf yaobcast-linux-x86_64.tar.gz yaobcast
+      - uses: actions/upload-artifact@v7
+        with: { name: linux, path: yaobcast-linux-x86_64.tar.gz }
+
+  windows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --output yaobcast .
+      - run: zip -qr yaobcast-windows-x86_64.zip yaobcast
+      - uses: actions/upload-artifact@v7
+        with: { name: windows, path: yaobcast-windows-x86_64.zip }
+
+  windows-test:
+    needs: windows
+    runs-on: windows-2025
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: windows }
+      - run: 7z x yaobcast-windows-x86_64.zip
+      # The program has no console, so its output goes to a file.
+      - shell: pwsh
+        run: |
+          $p = Start-Process yaobcast\yaobcast.exe --selftest -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          $done = $p.WaitForExit(120000)
+          Get-Content out.txt, err.txt
+          if (-not $done) { $p.Kill(); throw "the self-test did not end" }
+          if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode)" }
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - run: command -v ninja || brew install ninja
+      - run: ./build-mac.sh
+        env: { CAMERA: "no" }
+      - run: build/Yaobcast.app/Contents/MacOS/Yaobcast --selftest
+      - run: ditto -c -k --keepParent build/Yaobcast.app yaobcast-macos-arm64.zip
+      - uses: actions/upload-artifact@v7
+        with: { name: macos, path: yaobcast-macos-arm64.zip }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows-test, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { merge-multiple: true }
+      - run: sha256sum yaobcast-* > SHA256SUMS
+      - run: gh release create "$TAG" yaobcast-* SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "Yaobcast $TAG" --generate-notes
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,21 @@
+name: Bug
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happens, and what did you expect?
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: System
+      description: Operating system, graphics card, camera, and the call program
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Version
+      description: The output of `yaobcast --version`, or the name of the file you downloaded
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: The text under "Status" in the window

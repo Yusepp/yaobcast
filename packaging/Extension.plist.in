@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleExecutable</key><string>io.github.yusepp.yaobcast.camera</string>
+  <key>CFBundleIdentifier</key><string>io.github.yusepp.yaobcast.camera</string>
+  <key>CFBundleName</key><string>Yaobcast Camera</string>
+  <key>CFBundleDisplayName</key><string>Yaobcast Camera</string>
+  <key>CFBundlePackageType</key><string>SYSX</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleShortVersionString</key><string>@PROJECT_VERSION@</string>
+  <key>CFBundleVersion</key><string>@PROJECT_VERSION@</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>NSSystemExtensionUsageDescription</key><string>Adds the Yaobcast camera, so other programs can use the picture with effects.</string>
+  <key>CMIOExtension</key><dict>
+    <key>CMIOExtensionMachServiceName</key><string>io.github.yusepp.yaobcast.camera</string>
+  </dict>
+</dict></plist>

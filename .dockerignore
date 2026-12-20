@@ -1,0 +1,6 @@
+build/
+build-asan/
+dist*
+docs
+.git
+.github

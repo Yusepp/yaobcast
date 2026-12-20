@@ -1,0 +1,14 @@
+BasedOnStyle: Google
+Standard: c++20
+IndentWidth: 4
+AccessModifierOffset: -4
+ColumnLimit: 100
+# Empty lines separate include groups whose order matters, such as windows.h before others.
+IncludeBlocks: Preserve
+AllowShortFunctionsOnASingleLine: Inline
+---
+Language: ObjC
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 100
+IncludeBlocks: Preserve
