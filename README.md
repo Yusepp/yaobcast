@@ -6,7 +6,7 @@
 **Yet Another Open Broadcast.** A free, open-source alternative to NVIDIA Broadcast, for any GPU or CPU.
 
 [![build](https://github.com/Yusepp/yaobcast/actions/workflows/build.yml/badge.svg)](https://github.com/Yusepp/yaobcast/actions/workflows/build.yml)
-[![release](https://img.shields.io/github/v/release/Yusepp/yaobcast)](https://github.com/Yusepp/yaobcast/releases/latest)
+[![release](https://img.shields.io/github/v/release/Yusepp/yaobcast?sort=semver)](https://github.com/Yusepp/yaobcast/releases/latest)
 [![licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)](LICENSE)
 
 [Download](#download) · [Windows](#windows-11) · [Linux](#linux) · [macOS](#macos) · [Build](#build)
