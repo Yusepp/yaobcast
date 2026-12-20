@@ -138,7 +138,7 @@ build/bin/yaobcast
 
 Add `-DBUNDLED=ON` if your distribution has no SDL 3.4 yet. CMake then builds SDL and libjpeg-turbo too.
 
-**macOS**, with Xcode or its command line tools:
+**macOS**, with Xcode 26 or later, or its command line tools:
 
 ```sh
 ./build-mac.sh            # makes build/Yaobcast.app
