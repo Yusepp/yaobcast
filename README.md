@@ -119,24 +119,31 @@ Background blur on 1920 x 1080 video at 30 fps. CPU is the share of one core, so
 
 | Run on, quality | macOS memory | CPU | GPU | Windows memory | CPU | GPU | Linux memory | CPU | GPU |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GPU, best | 327 MB | 40% | 47% | | | | | | |
-| GPU, high | 167 MB | 47% | 27% | | | | | | |
-| GPU, medium | 115 MB | 46% | 25% | | | | | | |
-| GPU, low power | 87 MB | 47% | 18% | | | | | | |
-| CPU, high | 78 MB | 128% | 0% | | | | | | |
-| CPU, medium | 61 MB | 97% | 0% | | | | | | |
-| CPU, medium, fewer mask updates | 61 MB | 62% | 0% | | | | | | |
-| CPU, low power | 47 MB | 64% | 0% | | | | | | |
-| CPU, low power, fewer mask updates | 47 MB | 54% | 0% | | | | | | |
-| Noise removal alone | 35 MB | 10% | 0% | | | | | | |
+| GPU, best | 327 MB | 40% | 47% | 203 MB | 47% | 37% | 183 MB | 72% | 35% |
+| GPU, high | 167 MB | 47% | 27% | 146 MB | 19% | 20% | 149 MB | 60% | 32% |
+| GPU, medium | 115 MB | 46% | 25% | 142 MB | 23% | 15% | 144 MB | 61% | 33% |
+| GPU, low power | 87 MB | 47% | 18% | 123 MB | 28% | 8% | 154 MB | 40% | 23% |
+| CPU, high | 78 MB | 128% | 0% | 84 MB | 104% | 0% | 119 MB | 124% | 0% |
+| CPU, medium | 61 MB | 97% | 0% | 68 MB | 76% | 0% | 94 MB | 82% | 0% |
+| CPU, medium, fewer mask updates | 61 MB | 62% | 0% | 68 MB | 46% | 0% | 94 MB | 56% | 0% |
+| CPU, low power | 47 MB | 64% | 0% | 50 MB | 64% | 0% | 72 MB | 59% | 0% |
+| CPU, low power, fewer mask updates | 47 MB | 54% | 0% | 51 MB | 38% | 0% | 72 MB | 43% | 0% |
+| Noise removal alone | 35 MB | 10% | 0% | 35 MB | 6% | 0% | 44 MB | 4% | 0% |
 
-Windows and Linux are not measured yet.
+Version 0.0.1. Each number is the median of three runs.
 
-- **macOS**: version 0.0.1 on a MacBook Pro with M2 Max (12 CPU cores, 38 GPU cores), macOS 27.2, on battery, Low Power Mode off. Each number is the median of three runs.
+| System | Computer |
+| --- | --- |
+| macOS 27.2 | MacBook Pro with M2 Max, on battery, Low Power Mode off |
+| Windows 11 | Ryzen 7 5800X3D, GeForce RTX 4090 |
+| Linux (Bazzite 45) | Ryzen 5 8400F, GeForce RTX 3090 |
+
+- The computers differ, so compare the rows of one system, not the systems with each other. A GPU also lowers its clock under light work, which raises its share: the RTX 4090 ran below 1 GHz here.
 - The numbers include the decoding of the camera's JPEG pictures, but not the window or the virtual camera.
-- Automatic quality chose high on this GPU. It used about 260 MB, because it tries the best model first.
-- Best quality on the CPU took 64 ms per frame on this Mac, too slow for 30 fps.
-- Removing or replacing the background and following the face cost about the same as blur.
+- Memory is the private memory of the program. On the two GeForce cards, the GPU modes also use 70 MB (low power) to 290 MB (best) of video memory.
+- Automatic quality chose best on the RTX 4090, and high on the RTX 3090 and the M2 Max. On the Mac it used about 260 MB, because it tries the best model first.
+- Best quality on the CPU is too slow for 30 fps on all three: 52 to 71 ms per frame.
+- Removing the background and following the face cost about the same as blur.
 - The test picture does not move, so fewer mask updates save the most here. They save less while you move.
 
 To measure another computer, run this with a 1920 x 1080 JPEG file. It prints the CPU use after ten seconds. Read the memory and GPU use in the system monitor while it runs. Add `--cpu` and `--half-rate` for the other rows; `--quality` goes from 1 (best) to 4 (low power).
