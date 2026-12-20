@@ -178,8 +178,6 @@ microphone -> sound thread -> virtual microphone
 
 `cmake/dependencies.cmake` pins every library and model.
 
-The reasons behind the models and libraries, with measurements, are in [docs/decision.md](docs/decision.md).
-
 See [CONTRIBUTING.md](CONTRIBUTING.md) to take part.
 
 ## Licence
