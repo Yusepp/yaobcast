@@ -120,7 +120,7 @@ Background blur on 1920 x 1080 video at 30 fps. CPU is the share of one core, so
 | Run on, quality | macOS memory | CPU | GPU | Windows memory | CPU | GPU | Linux memory | CPU | GPU |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | GPU, best | 327 MB | 40% | 47% | 203 MB | 47% | 37% | 183 MB | 72% | 35% |
-| GPU, high | 167 MB | 47% | 27% | 146 MB | 19% | 20% | 149 MB | 60% | 32% |
+| GPU, high | 167 MB | 47% | 27% | 146 MB | 19% | 21% | 149 MB | 60% | 32% |
 | GPU, medium | 115 MB | 46% | 25% | 142 MB | 23% | 15% | 144 MB | 61% | 33% |
 | GPU, low power | 87 MB | 47% | 18% | 123 MB | 28% | 8% | 154 MB | 40% | 23% |
 | CPU, high | 78 MB | 128% | 0% | 84 MB | 104% | 0% | 119 MB | 124% | 0% |
@@ -130,7 +130,7 @@ Background blur on 1920 x 1080 video at 30 fps. CPU is the share of one core, so
 | CPU, low power, fewer mask updates | 47 MB | 54% | 0% | 51 MB | 38% | 0% | 72 MB | 43% | 0% |
 | Noise removal alone | 35 MB | 10% | 0% | 35 MB | 6% | 0% | 44 MB | 4% | 0% |
 
-Version 0.0.1. Each number is the median of three runs.
+Version 0.0.1. Each number is the median of three runs. All runs, with the time per frame, are in [docs/performance.csv](docs/performance.csv).
 
 | System | Computer |
 | --- | --- |
